@@ -270,6 +270,12 @@ class GUI:
                 loss = loss + self.opt.lambda_zero123 * self.guidance_zero123.train_step(images, vers, hors, radii, step_ratio=step_ratio if self.opt.anneal_timestep else None, default_elevation=self.opt.elevation)
             
             # optimize step
+            print("DEBUG: LOSS =", loss, "TYPE =", type(loss))
+
+            if isinstance(loss, int):
+                print("WARNING: loss is int, patching to tensor...")
+                loss = torch.tensor(float(loss), requires_grad=True).to('cuda' if torch.cuda.is_available() else 'cpu')
+
             loss.backward()
             self.optimizer.step()
             self.optimizer.zero_grad()

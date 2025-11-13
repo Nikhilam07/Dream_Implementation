@@ -16,7 +16,9 @@ density_thresh: 1
 ### Output
 outdir: logs
 mesh_format: obj
-save_path: ???
+#save_path: ???
+save_path: shiny_red_apple
+
 
 ### Training
 # use mvdream instead of sd 2.1

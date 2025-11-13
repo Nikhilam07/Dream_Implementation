@@ -1,0 +1,86 @@
+### Input
+# Define multiple images for multi-view training
+input:
+  image_front: "data/image_front.png"
+  image_side: "data/image_side.png"
+  image_top: "data/image_top.png"
+
+# Alternative format if your script requires a list
+input_images:
+  - "data/image_front.png"
+  - "data/image_side.png"
+  - "data/image_top.png"
+
+
+# Input text prompt (optional for guidance)
+prompt: "A detailed 3D model based on multi-view images"
+negative_prompt: "Blurry details, inaccurate geometry"
+
+# Mesh from stage 1 (will auto-search if not provided)
+mesh: 
+
+# Estimated elevation angle for input images
+elevation: 0
+# Reference image resolution
+ref_size: 512
+# Density threshold for mesh extraction
+density_thresh: 1.5
+
+### Output
+outdir: logs
+mesh_format: obj
+save_path: "logs/multi_view_object"
+
+### Training
+# Enable multi-view dream training
+mvdream: True
+# Enable ImageDream mode for better image-based modeling
+imagedream: True
+# Use stable-zero123 instead of zero123-xl
+stable_zero123: True
+# Guidance loss weights
+lambda_sd: 0.5
+lambda_zero123: 1
+# Warmup RGB supervision for Image-to-3D
+warmup_rgb_loss: True
+# Batch size for each training iteration
+batch_size: 2
+# Training iterations for stage 1
+iters: 2000
+# Linearly anneal timestep for stability
+anneal_timestep: True
+# Training iterations for stage 2 (mesh refinement)
+iters_refine: 100
+# Camera settings for multi-view learning
+radius: 3
+fovy: 50
+min_ver: -30
+max_ver: 30
+
+### GUI Configuration
+gui: False
+force_cuda_rast: False
+H: 800
+W: 800
+
+### Gaussian Splatting Parameters
+num_pts: 7000
+sh_degree: 2
+position_lr_init: 0.001
+position_lr_final: 0.00002
+position_lr_delay_mult: 0.02
+position_lr_max_steps: 1000
+feature_lr: 0.015
+opacity_lr: 0.05
+scaling_lr: 0.005
+rotation_lr: 0.005
+percent_dense: 0.02
+density_start_iter: 100
+density_end_iter: 4000
+densification_interval: 150
+opacity_reset_interval: 800
+densify_grad_threshold: 0.015
+
+### Textured Mesh Refinement
+geom_lr: 0.0001
+texture_lr: 0.3

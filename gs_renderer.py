@@ -623,7 +623,11 @@ class GaussianModel:
 
 
     def add_densification_stats(self, viewspace_point_tensor, update_filter):
-        self.xyz_gradient_accum[update_filter] += torch.norm(viewspace_point_tensor.grad[update_filter,:2], dim=-1, keepdim=True)
+        if viewspace_point_tensor.grad is not None:
+            grad_slice = viewspace_point_tensor.grad[update_filter, :2]
+            self.xyz_gradient_accum[update_filter] += torch.norm(grad_slice, dim=-1, keepdim=True)
+        else:
+            print("[WARNING] viewspace_point_tensor.grad is None, skipping grad accumulation.")
         self.denom[update_filter] += 1
 
 def getProjectionMatrix(znear, zfar, fovX, fovY):
